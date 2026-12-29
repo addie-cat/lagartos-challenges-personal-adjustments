@@ -83,8 +83,7 @@ namespace LagartosChallenges
             switch (data?.choicesType)
             {
                 case CardChoicesType.Cost:
-                    __result = FilterCostChoices(__result, filter);
-                    GameCards.ShowFilterActivation();
+                    // Tribe restrictions don't apply to resource choices.
                     break;
                 case CardChoicesType.Tribe:
                     if (filter.TribeGroupActive) __result = FilterTribeChoices(__result, filter);
@@ -101,33 +100,11 @@ namespace LagartosChallenges
         }
 
         /// <summary>
-        /// Face-down cost choices: keep allowed options, add missing allowed ones (Blood 1-3, Bones) up to 3,
-        /// pad with filler.
-        /// </summary>
-        private static List<CardChoice> FilterCostChoices(List<CardChoice> choices, CardFilter filter)
-        {
-            bool Allowed(CardChoice c) =>
-                c.CardInfo == null && filter.AllowsCostChoice(c.resourceType == ResourceType.Blood ? c.resourceAmount : (int?)null);
-            bool Same(CardChoice a, CardChoice b) => a.resourceType == b.resourceType && a.resourceAmount == b.resourceAmount;
-
-            var result = choices.Where(Allowed).ToList();
-            var all = new[] { 1, 2, 3 }.Select(n => new CardChoice { resourceType = ResourceType.Blood, resourceAmount = n })
-                .Concat(new[] { new CardChoice { resourceType = ResourceType.Bone } });
-            foreach (CardChoice option in all.Where(Allowed))
-            {
-                if (result.Count >= 3) break;
-                if (!result.Any(r => Same(r, option))) result.Add(option);
-            }
-            while (result.Count < 3) result.Add(new CardChoice { CardInfo = GameCards.MakeFiller() });
-            return result;
-        }
-
-        /// <summary>
         /// Face-down tribe choices: only selected tribes (vanilla's picks first), max 3, pad with filler.
         /// </summary>
         private static List<CardChoice> FilterTribeChoices(List<CardChoice> choices, CardFilter filter)
         {
-            var allowed = filter.AllowedTribeChoices.Select(GameCards.ToGame).ToList();
+            var allowed = filter.AllowedTribeChoices.ToList();
             var result = choices.Where(c => c.CardInfo == null && allowed.Contains(c.tribe)).ToList();
             foreach (Tribe tribe in allowed)
             {

@@ -121,95 +121,6 @@ TEXTS = [
 ]
 
 
-def blood(n):
-    """Entry for the 'N Blood Only' challenge."""
-    return (f"Blood{n}Only", f"{n} Blood Only", f"Only cards costing {n} Blood are offered to you.", {
-        "fr": (f"{n} sang uniquement", f"On ne vous propose que des cartes coûtant {n} sang."),
-        "it": (f"Solo {n} sangue", f"Ti vengono offerte solo carte che costano {n} sangue."),
-        "de": (f"Nur {n} Blut", f"Dir werden nur Karten angeboten, die {n} Blut kosten."),
-        "es": (f"Solo {n} de sangre", f"Solo se te ofrecen cartas que cuestan {n} de sangre."),
-        "pt": (f"Só {n} de Sangue", f"Só lhe oferecem cartas que custam {n} de sangue."),
-        "tr": (f"Yalnızca {n} Kan", f"Sana yalnızca {n} Kan değerindeki kartlar sunulur."),
-        "ru": (f"Только {n} крови", f"Вам предлагают только карты стоимостью {n} крови."),
-        "ja": (f"血{n}のみ", f"提示されるのはコストが血{n}のカードだけ。"),
-        "ko": (f"피 {n}만", f"피 {n} 비용의 카드만 제시된다."),
-        "zhcn": (f"仅限{n}血", f"只会向你提供消耗{n}点鲜血的卡牌。"),
-        "zhtw": (f"僅限{n}血", f"只會向你提供消耗{n}點鮮血的卡牌。"),
-    })
-
-
-TEXTS += [blood(n) for n in (1, 2, 3, 4)]
-
-TEXTS += [
-    ("BonesOnly", "Bones Only", "Only cards costing Bones are offered to you.", {
-        "fr": ("Os uniquement", "On ne vous propose que des cartes coûtant des os."),
-        "it": ("Solo ossa", "Ti vengono offerte solo carte che costano ossa."),
-        "de": ("Nur Knochen", "Dir werden nur Karten angeboten, die Knochen kosten."),
-        "es": ("Solo huesos", "Solo se te ofrecen cartas que cuestan huesos."),
-        "pt": ("Só Ossos", "Só lhe oferecem cartas que custam ossos."),
-        "tr": ("Yalnızca Kemik", "Sana yalnızca Kemik değerindeki kartlar sunulur."),
-        "ru": ("Только кости", "Вам предлагают только карты, стоящие костей."),
-        "ja": ("骨のみ", "提示されるのはコストが骨のカードだけ。"),
-        "ko": ("뼈만", "뼈 비용의 카드만 제시된다."),
-        "zhcn": ("仅限骨头", "只会向你提供消耗骨头的卡牌。"),
-        "zhtw": ("僅限骨頭", "只會向你提供消耗骨頭的卡牌。"),
-    }),
-    ("FreeOnly", "Free Only", "Only free cards are offered to you.", {
-        "fr": ("Gratuites uniquement", "On ne vous propose que des cartes gratuites."),
-        "it": ("Solo gratuite", "Ti vengono offerte solo carte gratuite."),
-        "de": ("Nur kostenlos", "Dir werden nur kostenlose Karten angeboten."),
-        "es": ("Solo gratis", "Solo se te ofrecen cartas gratuitas."),
-        "pt": ("Só Grátis", "Só lhe oferecem cartas gratuitas."),
-        "tr": ("Yalnızca Bedava", "Sana yalnızca bedava kartlar sunulur."),
-        "ru": ("Только бесплатные", "Вам предлагают только бесплатные карты."),
-        "ja": ("コストなしのみ", "提示されるのはコストのないカードだけ。"),
-        "ko": ("무료만", "비용이 없는 카드만 제시된다."),
-        "zhcn": ("仅限免费", "只会向你提供无消耗的卡牌。"),
-        "zhtw": ("僅限免費", "只會向你提供無消耗的卡牌。"),
-    }),
-    ("OneSquirrel", "One Squirrel", "After your opening hand, only one Squirrel is left to draw.", {
-        "fr": ("Un seul écureuil", "Après votre main de départ, il ne reste qu'un écureuil à piocher."),
-        "it": ("Un solo scoiattolo", "Dopo la mano iniziale resta un solo scoiattolo da pescare."),
-        "de": ("Ein Eichhörnchen", "Nach der Starthand bleibt nur ein Eichhörnchen zum Ziehen."),
-        "es": ("Una ardilla", "Tras tu mano inicial, solo queda una ardilla por robar."),
-        "pt": ("Um Esquilo", "Depois da mão inicial, só resta um esquilo para comprar."),
-        "tr": ("Tek Sincap", "Başlangıç elinden sonra çekilecek tek bir sincap kalır."),
-        "ru": ("Одна белка", "После стартовой руки в колоде остаётся только одна белка."),
-        "ja": ("リス1匹", "最初の手札の後、引けるリスは1匹しか残らない。"),
-        "ko": ("다람쥐 한 마리", "시작 패 이후 뽑을 다람쥐가 한 마리만 남는다."),
-        "zhcn": ("一只松鼠", "起手之后，只剩一只松鼠可以抽。"),
-        "zhtw": ("一隻松鼠", "起手之後，只剩一隻松鼠可以抽。"),
-    }),
-    ("TwoSquirrels", "Two Squirrels", "Your opening hand has a second Squirrel.", {
-        "fr": ("Deux écureuils", "Votre main de départ contient un deuxième écureuil."),
-        "it": ("Due scoiattoli", "La tua mano iniziale ha un secondo scoiattolo."),
-        "de": ("Zwei Eichhörnchen", "Deine Starthand enthält ein zweites Eichhörnchen."),
-        "es": ("Dos ardillas", "Tu mano inicial tiene una segunda ardilla."),
-        "pt": ("Dois Esquilos", "Sua mão inicial tem um segundo esquilo."),
-        "tr": ("İki Sincap", "Başlangıç elinde ikinci bir sincap olur."),
-        "ru": ("Две белки", "В стартовой руке есть вторая белка."),
-        "ja": ("リス2匹", "最初の手札にリスがもう1匹加わる。"),
-        "ko": ("다람쥐 두 마리", "시작 패에 다람쥐가 한 마리 더 있다."),
-        "zhcn": ("两只松鼠", "起手多一只松鼠。"),
-        "zhtw": ("兩隻松鼠", "起手多一隻松鼠。"),
-    }),
-    ("ForbiddenCards", "Forbidden Cards",
-     "The Great Kraken and boss cards join the offers.", {
-         "fr": ("Cartes interdites", "Le Grand Kraken et les cartes de boss rejoignent les offres."),
-         "it": ("Carte proibite", "Il Grande Kraken e le carte dei boss si uniscono alle offerte."),
-         "de": ("Verbotene Karten", "Der Große Krake und Bosskarten kommen in die Angebote."),
-         "es": ("Cartas prohibidas", "El Gran Kraken y las cartas de jefe se unen a las ofertas."),
-         "pt": ("Cartas Proibidas", "O Grande Kraken e as cartas de chefe entram nas ofertas."),
-         "tr": ("Yasak Kartlar", "Büyük Kraken ve patron kartları tekliflere katılır."),
-         "ru": ("Запретные карты", "Великий Кракен и карты боссов попадают в предложения."),
-         "ja": ("禁じられたカード", "グレート・クラーケンとボスのカードが提示される。"),
-         "ko": ("금지된 카드", "거대 크라켄과 보스 카드가 제시된다."),
-         "zhcn": ("禁忌卡牌", "巨型海妖和首领卡牌会加入可选卡牌。"),
-         "zhtw": ("禁忌卡牌", "巨型海妖和首領卡牌會加入可選卡牌。"),
-     }),
-]
-
-
 def skip(key, title, desc, tr):
     """Entry for a 'No X' event challenge; tr maps lang -> (title, description)."""
     return (key, title, desc, tr)
@@ -271,19 +182,6 @@ TEXTS += [
         "pt": ("Sem Trocar Peles", "O Comerciante não faz nada."), "tr": ("Post Takası Yok", "Tüccar hiçbir şey yapmaz."),
         "ru": ("Без обмена шкур", "Торговец ничего не делает."), "ja": ("皮の取引なし", "商人は何もしない。"),
         "ko": ("가죽 거래 없음", "상인은 아무것도 하지 않는다."), "zhcn": ("没有交易皮草", "商人毫无作用。"), "zhtw": ("沒有交易皮草", "商人毫無作用。"),
-    }),
-    ("TotemKinship", "Totem Kinship", "The last totem head offered is a tribe from your deck.", {
-        "fr": ("Totem de parenté", "La dernière tête de totem proposée est une tribu de votre deck."),
-        "it": ("Totem affine", "L'ultima testa di totem offerta è una tribù del tuo mazzo."),
-        "de": ("Totem-Verwandtschaft", "Der letzte angebotene Totemkopf ist ein Stamm aus deinem Deck."),
-        "es": ("Tótem afín", "La última cabeza de tótem ofrecida es una tribu de tu mazo."),
-        "pt": ("Totem Afim", "A última cabeça de totem oferecida é uma tribo do seu baralho."),
-        "tr": ("Totem Akrabalığı", "Sunulan son totem başı destendeki bir kabiledir."),
-        "ru": ("Родство тотема", "Последняя предложенная голова тотема — племя из вашей колоды."),
-        "ja": ("トーテムの絆", "最後に提示されるトーテムの頭は、デッキにある種族になる。"),
-        "ko": ("토템 친족", "마지막으로 제시되는 토템 머리는 덱에 있는 부족이다."),
-        "zhcn": ("图腾亲缘", "最后提供的图腾头会是你牌组中的族群。"),
-        "zhtw": ("圖騰親緣", "最後提供的圖騰頭會是你牌組中的族群。"),
     }),
 ]
 

@@ -7,6 +7,7 @@ using InscryptionAPI.Ascension;
 using InscryptionAPI.Card;
 using InscryptionAPI.Helpers;
 using InscryptionAPI.Localizing;
+using System.Collections;
 
 namespace LagartosChallenges
 {
@@ -17,7 +18,6 @@ namespace LagartosChallenges
     /// </summary>
     [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
     [BepInDependency("cyantist.inscryption.api", BepInDependency.DependencyFlags.HardDependency)]
-    [BepInIncompatibility("lucas.inscryption.unfairhand")]
     [BepInIncompatibility("lucas.inscryption.peltstarterhands")]
     public class Plugin : BaseUnityPlugin
     {
@@ -33,14 +33,23 @@ namespace LagartosChallenges
         /// <summary>Plugin logger, shared with the patches.</summary>
         internal static ManualLogSource Log;
 
-        /// <summary>Id of the Unfair Hand challenge (used by the absorbed patches).</summary>
-        internal static AscensionChallenge UnfairHandChallenge => Challenges.Id(ChallengeKey.UnfairHand);
-
         /// <summary>Id of the Worthy Squirrel challenge (used by the absorbed patches).</summary>
         internal static AscensionChallenge WorthySquirrelChallenge => Challenges.Id(ChallengeKey.WorthySquirrel);
 
-        /// <summary>Id of the Annoying Trades challenge (used by the absorbed patches).</summary>
-        internal static AscensionChallenge AnnoyingTradesChallenge => Challenges.Id(ChallengeKey.AnnoyingTrades);
+
+        private IEnumerator Start()
+        {
+            // Give other plugins a chance to finish their initialization.
+            yield return null;
+
+            var tribes = TribeManager.NewTribes
+                .OrderBy(tribe => tribe.name)
+                .ToList();
+
+            Challenges.RegisterCustomTribeChallenges(PluginGuid);
+            Challenges.InitializeOrdering();
+
+        }
 
         /// <summary>
         /// Unity entry point: registers decks, challenges and the sigil, then patches the game.
@@ -96,17 +105,8 @@ namespace LagartosChallenges
             }
         }
 
-        /// <summary>True when the current run is a Kaycee's Mod run with Unfair Hand selected.</summary>
-        internal static bool UnfairHandActive => Challenges.IsActive(ChallengeKey.UnfairHand);
-
         /// <summary>True when the current run is a Kaycee's Mod run with Worthy Squirrel selected.</summary>
         internal static bool WorthySquirrelActive => Challenges.IsActive(ChallengeKey.WorthySquirrel);
-
-        /// <summary>True when the current run is a Kaycee's Mod run with Annoying Trades selected.</summary>
-        internal static bool AnnoyingTradesActive => Challenges.IsActive(ChallengeKey.AnnoyingTrades);
-
-        /// <summary>True when the current run is a Kaycee's Mod run with vanilla Annoying Starters selected.</summary>
-        internal static bool AnnoyingStartersActive => ChallengeActive(AscensionChallenge.WeakStarterDeck);
 
         /// <summary>
         /// True when the current run is a Kaycee's Mod run with the given challenge selected.

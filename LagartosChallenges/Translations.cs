@@ -12,11 +12,6 @@ namespace LagartosChallenges
     /// </summary>
     public static class Translations
     {
-        /// <summary>Unfair Hand challenge title. Also part of the challenge id, so never change it.</summary>
-        public const string UnfairHandTitle = "Unfair Hand";
-
-        /// <summary>Unfair Hand challenge description.</summary>
-        public const string UnfairHandDescription = "Your opening hand is no longer guaranteed to be playable.";
 
         /// <summary>Worthy Squirrel challenge title. Also part of the challenge id, so never change it.</summary>
         public const string WorthySquirrelTitle = "Worthy Squirrel";
@@ -32,12 +27,6 @@ namespace LagartosChallenges
         /// <c>[creature]</c> with its own translation of "a card bearing this sigil".
         /// </summary>
         public const string DoubleBloodDescription = "[creature] is counted as 2 Blood rather than 1 Blood when sacrificed.";
-
-        /// <summary>Annoying Trades challenge title. Also part of the challenge id, so never change it.</summary>
-        public const string AnnoyingTradesTitle = "Annoying Trades";
-
-        /// <summary>Annoying Trades challenge description.</summary>
-        public const string AnnoyingTradesDescription = "Annoying Starters also hits pelts and what they trade for.";
 
         // <generated-constants> (tools/new_texts.py writes this region; edit the texts there)
         /// <summary>No First Turn Kill challenge title. Also part of the challenge id, so never change it.</summary>
@@ -88,60 +77,6 @@ namespace LagartosChallenges
         /// <summary>No Tribe Only challenge description.</summary>
         public const string NoTribeOnlyDescription = "Only cards without a tribe are offered to you.";
 
-        /// <summary>1 Blood Only challenge title. Also part of the challenge id, so never change it.</summary>
-        public const string Blood1OnlyTitle = "1 Blood Only";
-
-        /// <summary>1 Blood Only challenge description.</summary>
-        public const string Blood1OnlyDescription = "Only cards costing 1 Blood are offered to you.";
-
-        /// <summary>2 Blood Only challenge title. Also part of the challenge id, so never change it.</summary>
-        public const string Blood2OnlyTitle = "2 Blood Only";
-
-        /// <summary>2 Blood Only challenge description.</summary>
-        public const string Blood2OnlyDescription = "Only cards costing 2 Blood are offered to you.";
-
-        /// <summary>3 Blood Only challenge title. Also part of the challenge id, so never change it.</summary>
-        public const string Blood3OnlyTitle = "3 Blood Only";
-
-        /// <summary>3 Blood Only challenge description.</summary>
-        public const string Blood3OnlyDescription = "Only cards costing 3 Blood are offered to you.";
-
-        /// <summary>4 Blood Only challenge title. Also part of the challenge id, so never change it.</summary>
-        public const string Blood4OnlyTitle = "4 Blood Only";
-
-        /// <summary>4 Blood Only challenge description.</summary>
-        public const string Blood4OnlyDescription = "Only cards costing 4 Blood are offered to you.";
-
-        /// <summary>Bones Only challenge title. Also part of the challenge id, so never change it.</summary>
-        public const string BonesOnlyTitle = "Bones Only";
-
-        /// <summary>Bones Only challenge description.</summary>
-        public const string BonesOnlyDescription = "Only cards costing Bones are offered to you.";
-
-        /// <summary>Free Only challenge title. Also part of the challenge id, so never change it.</summary>
-        public const string FreeOnlyTitle = "Free Only";
-
-        /// <summary>Free Only challenge description.</summary>
-        public const string FreeOnlyDescription = "Only free cards are offered to you.";
-
-        /// <summary>One Squirrel challenge title. Also part of the challenge id, so never change it.</summary>
-        public const string OneSquirrelTitle = "One Squirrel";
-
-        /// <summary>One Squirrel challenge description.</summary>
-        public const string OneSquirrelDescription = "After your opening hand, only one Squirrel is left to draw.";
-
-        /// <summary>Two Squirrels challenge title. Also part of the challenge id, so never change it.</summary>
-        public const string TwoSquirrelsTitle = "Two Squirrels";
-
-        /// <summary>Two Squirrels challenge description.</summary>
-        public const string TwoSquirrelsDescription = "Your opening hand has a second Squirrel.";
-
-        /// <summary>Forbidden Cards challenge title. Also part of the challenge id, so never change it.</summary>
-        public const string ForbiddenCardsTitle = "Forbidden Cards";
-
-        /// <summary>Forbidden Cards challenge description.</summary>
-        public const string ForbiddenCardsDescription = "The Great Kraken and boss cards join the offers.";
-
         /// <summary>No Bone Altar challenge title. Also part of the challenge id, so never change it.</summary>
         public const string NoBoneAltarTitle = "No Bone Altar";
 
@@ -189,12 +124,6 @@ namespace LagartosChallenges
 
         /// <summary>No Trade Pelts challenge description.</summary>
         public const string NoTradePeltsDescription = "The Trader does nothing.";
-
-        /// <summary>Totem Kinship challenge title. Also part of the challenge id, so never change it.</summary>
-        public const string TotemKinshipTitle = "Totem Kinship";
-
-        /// <summary>Totem Kinship challenge description.</summary>
-        public const string TotemKinshipDescription = "The last totem head offered is a tribe from your deck.";
         // </generated-constants>
 
         /// <summary>
@@ -204,34 +133,6 @@ namespace LagartosChallenges
         public static readonly IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> All =
             new Dictionary<string, IReadOnlyDictionary<string, string>>
             {
-                [UnfairHandTitle] = new Dictionary<string, string>
-                {
-                    ["fr"] = "Main injuste",
-                    ["it"] = "Mano ingiusta",
-                    ["de"] = "Unfaire Hand",
-                    ["es"] = "Mano injusta",
-                    ["pt"] = "Mão Injusta",
-                    ["tr"] = "Adaletsiz El",
-                    ["ru"] = "Нечестная рука",
-                    ["ja"] = "不公平な手札",
-                    ["ko"] = "불공평한 패",
-                    ["zhcn"] = "不公平手牌",
-                    ["zhtw"] = "不公平手牌",
-                },
-                [UnfairHandDescription] = new Dictionary<string, string>
-                {
-                    ["fr"] = "Votre main de départ n'est plus forcément jouable.",
-                    ["it"] = "Non è più garantito che la tua mano iniziale sia giocabile.",
-                    ["de"] = "Deine Starthand ist nicht mehr garantiert spielbar.",
-                    ["es"] = "Ya no se garantiza que tu mano inicial sea jugable.",
-                    ["pt"] = "Sua mão inicial não tem mais garantia de ser jogável.",
-                    ["tr"] = "Başlangıç elinin oynanabilir olması artık garanti değil.",
-                    ["ru"] = "Ваша стартовая рука больше не обязательно будет играбельной.",
-                    ["ja"] = "最初の手札が使えるものになる保証はもうない。",
-                    ["ko"] = "시작 패를 낼 수 있다는 보장이 더 이상 없다.",
-                    ["zhcn"] = "起始手牌不再保证可以打出。",
-                    ["zhtw"] = "起始手牌不再保證可以打出。",
-                },
                 [WorthySquirrelTitle] = new Dictionary<string, string>
                 {
                     ["fr"] = "Écureuil digne",
@@ -287,34 +188,6 @@ namespace LagartosChallenges
                     ["ko"] = "[creature]은(는) 희생될 시 1이 아닌 2의 피를 제공한다.",
                     ["zhcn"] = "[creature]在献祭时可算作2点血量，而非1点。",
                     ["zhtw"] = "[creature] 被犧牲時視為 2 點鮮血，而非 1 點。",
-                },
-                [AnnoyingTradesTitle] = new Dictionary<string, string>
-                {
-                    ["fr"] = "Échanges Fureur",
-                    ["it"] = "Scambi irritanti",
-                    ["de"] = "Nervige Tauschgeschäfte",
-                    ["es"] = "Trueques molestos",
-                    ["pt"] = "Trocas Irritantes",
-                    ["tr"] = "Sinir Bozucu Takaslar",
-                    ["ru"] = "Надоедливый обмен",
-                    ["ja"] = "「嫌がらせ」の取引",
-                    ["ko"] = "구타유발자 거래",
-                    ["zhcn"] = "惹人生厌的交易",
-                    ["zhtw"] = "煩躁交易",
-                },
-                [AnnoyingTradesDescription] = new Dictionary<string, string>
-                {
-                    ["fr"] = "« Fureur du défi » touche aussi les fourrures et leurs échanges.",
-                    ["it"] = "«Carte iniziali irritanti» vale anche per pelli e scambi.",
-                    ["de"] = "„Nervige Startkarten“ gilt auch für Felle und ihre Tausche.",
-                    ["es"] = "«Molestias iniciales» afecta también a pieles y trueques.",
-                    ["pt"] = "\"Irritação inicial\" também afeta peles e suas trocas.",
-                    ["tr"] = "\"Sinir Bozucu Başlangıç Destesi\" postları ve takasları da etkiler.",
-                    ["ru"] = "«Надоеды в начале» действуют и на шкуры, и на обмен.",
-                    ["ja"] = "「嫌がらせ」スターターが皮と取引にも適用される。",
-                    ["ko"] = "구타유발자 시작이 가죽과 거래에도 적용된다.",
-                    ["zhcn"] = "惹人生厌的开局也作用于皮草和交易。",
-                    ["zhtw"] = "煩躁起手也會影響皮草和交易。",
                 },
                 // <generated-entries> (tools/new_texts.py)
                 [NoFirstTurnKillTitle] = new Dictionary<string, string>
@@ -541,258 +414,6 @@ namespace LagartosChallenges
                     ["zhcn"] = "只会向你提供没有族群的卡牌。",
                     ["zhtw"] = "只會向你提供沒有族群的卡牌。",
                 },
-                [Blood1OnlyTitle] = new Dictionary<string, string>
-                {
-                    ["fr"] = "1 sang uniquement",
-                    ["it"] = "Solo 1 sangue",
-                    ["de"] = "Nur 1 Blut",
-                    ["es"] = "Solo 1 de sangre",
-                    ["pt"] = "Só 1 de Sangue",
-                    ["tr"] = "Yalnızca 1 Kan",
-                    ["ru"] = "Только 1 крови",
-                    ["ja"] = "血1のみ",
-                    ["ko"] = "피 1만",
-                    ["zhcn"] = "仅限1血",
-                    ["zhtw"] = "僅限1血",
-                },
-                [Blood1OnlyDescription] = new Dictionary<string, string>
-                {
-                    ["fr"] = "On ne vous propose que des cartes coûtant 1 sang.",
-                    ["it"] = "Ti vengono offerte solo carte che costano 1 sangue.",
-                    ["de"] = "Dir werden nur Karten angeboten, die 1 Blut kosten.",
-                    ["es"] = "Solo se te ofrecen cartas que cuestan 1 de sangre.",
-                    ["pt"] = "Só lhe oferecem cartas que custam 1 de sangue.",
-                    ["tr"] = "Sana yalnızca 1 Kan değerindeki kartlar sunulur.",
-                    ["ru"] = "Вам предлагают только карты стоимостью 1 крови.",
-                    ["ja"] = "提示されるのはコストが血1のカードだけ。",
-                    ["ko"] = "피 1 비용의 카드만 제시된다.",
-                    ["zhcn"] = "只会向你提供消耗1点鲜血的卡牌。",
-                    ["zhtw"] = "只會向你提供消耗1點鮮血的卡牌。",
-                },
-                [Blood2OnlyTitle] = new Dictionary<string, string>
-                {
-                    ["fr"] = "2 sang uniquement",
-                    ["it"] = "Solo 2 sangue",
-                    ["de"] = "Nur 2 Blut",
-                    ["es"] = "Solo 2 de sangre",
-                    ["pt"] = "Só 2 de Sangue",
-                    ["tr"] = "Yalnızca 2 Kan",
-                    ["ru"] = "Только 2 крови",
-                    ["ja"] = "血2のみ",
-                    ["ko"] = "피 2만",
-                    ["zhcn"] = "仅限2血",
-                    ["zhtw"] = "僅限2血",
-                },
-                [Blood2OnlyDescription] = new Dictionary<string, string>
-                {
-                    ["fr"] = "On ne vous propose que des cartes coûtant 2 sang.",
-                    ["it"] = "Ti vengono offerte solo carte che costano 2 sangue.",
-                    ["de"] = "Dir werden nur Karten angeboten, die 2 Blut kosten.",
-                    ["es"] = "Solo se te ofrecen cartas que cuestan 2 de sangre.",
-                    ["pt"] = "Só lhe oferecem cartas que custam 2 de sangue.",
-                    ["tr"] = "Sana yalnızca 2 Kan değerindeki kartlar sunulur.",
-                    ["ru"] = "Вам предлагают только карты стоимостью 2 крови.",
-                    ["ja"] = "提示されるのはコストが血2のカードだけ。",
-                    ["ko"] = "피 2 비용의 카드만 제시된다.",
-                    ["zhcn"] = "只会向你提供消耗2点鲜血的卡牌。",
-                    ["zhtw"] = "只會向你提供消耗2點鮮血的卡牌。",
-                },
-                [Blood3OnlyTitle] = new Dictionary<string, string>
-                {
-                    ["fr"] = "3 sang uniquement",
-                    ["it"] = "Solo 3 sangue",
-                    ["de"] = "Nur 3 Blut",
-                    ["es"] = "Solo 3 de sangre",
-                    ["pt"] = "Só 3 de Sangue",
-                    ["tr"] = "Yalnızca 3 Kan",
-                    ["ru"] = "Только 3 крови",
-                    ["ja"] = "血3のみ",
-                    ["ko"] = "피 3만",
-                    ["zhcn"] = "仅限3血",
-                    ["zhtw"] = "僅限3血",
-                },
-                [Blood3OnlyDescription] = new Dictionary<string, string>
-                {
-                    ["fr"] = "On ne vous propose que des cartes coûtant 3 sang.",
-                    ["it"] = "Ti vengono offerte solo carte che costano 3 sangue.",
-                    ["de"] = "Dir werden nur Karten angeboten, die 3 Blut kosten.",
-                    ["es"] = "Solo se te ofrecen cartas que cuestan 3 de sangre.",
-                    ["pt"] = "Só lhe oferecem cartas que custam 3 de sangue.",
-                    ["tr"] = "Sana yalnızca 3 Kan değerindeki kartlar sunulur.",
-                    ["ru"] = "Вам предлагают только карты стоимостью 3 крови.",
-                    ["ja"] = "提示されるのはコストが血3のカードだけ。",
-                    ["ko"] = "피 3 비용의 카드만 제시된다.",
-                    ["zhcn"] = "只会向你提供消耗3点鲜血的卡牌。",
-                    ["zhtw"] = "只會向你提供消耗3點鮮血的卡牌。",
-                },
-                [Blood4OnlyTitle] = new Dictionary<string, string>
-                {
-                    ["fr"] = "4 sang uniquement",
-                    ["it"] = "Solo 4 sangue",
-                    ["de"] = "Nur 4 Blut",
-                    ["es"] = "Solo 4 de sangre",
-                    ["pt"] = "Só 4 de Sangue",
-                    ["tr"] = "Yalnızca 4 Kan",
-                    ["ru"] = "Только 4 крови",
-                    ["ja"] = "血4のみ",
-                    ["ko"] = "피 4만",
-                    ["zhcn"] = "仅限4血",
-                    ["zhtw"] = "僅限4血",
-                },
-                [Blood4OnlyDescription] = new Dictionary<string, string>
-                {
-                    ["fr"] = "On ne vous propose que des cartes coûtant 4 sang.",
-                    ["it"] = "Ti vengono offerte solo carte che costano 4 sangue.",
-                    ["de"] = "Dir werden nur Karten angeboten, die 4 Blut kosten.",
-                    ["es"] = "Solo se te ofrecen cartas que cuestan 4 de sangre.",
-                    ["pt"] = "Só lhe oferecem cartas que custam 4 de sangue.",
-                    ["tr"] = "Sana yalnızca 4 Kan değerindeki kartlar sunulur.",
-                    ["ru"] = "Вам предлагают только карты стоимостью 4 крови.",
-                    ["ja"] = "提示されるのはコストが血4のカードだけ。",
-                    ["ko"] = "피 4 비용의 카드만 제시된다.",
-                    ["zhcn"] = "只会向你提供消耗4点鲜血的卡牌。",
-                    ["zhtw"] = "只會向你提供消耗4點鮮血的卡牌。",
-                },
-                [BonesOnlyTitle] = new Dictionary<string, string>
-                {
-                    ["fr"] = "Os uniquement",
-                    ["it"] = "Solo ossa",
-                    ["de"] = "Nur Knochen",
-                    ["es"] = "Solo huesos",
-                    ["pt"] = "Só Ossos",
-                    ["tr"] = "Yalnızca Kemik",
-                    ["ru"] = "Только кости",
-                    ["ja"] = "骨のみ",
-                    ["ko"] = "뼈만",
-                    ["zhcn"] = "仅限骨头",
-                    ["zhtw"] = "僅限骨頭",
-                },
-                [BonesOnlyDescription] = new Dictionary<string, string>
-                {
-                    ["fr"] = "On ne vous propose que des cartes coûtant des os.",
-                    ["it"] = "Ti vengono offerte solo carte che costano ossa.",
-                    ["de"] = "Dir werden nur Karten angeboten, die Knochen kosten.",
-                    ["es"] = "Solo se te ofrecen cartas que cuestan huesos.",
-                    ["pt"] = "Só lhe oferecem cartas que custam ossos.",
-                    ["tr"] = "Sana yalnızca Kemik değerindeki kartlar sunulur.",
-                    ["ru"] = "Вам предлагают только карты, стоящие костей.",
-                    ["ja"] = "提示されるのはコストが骨のカードだけ。",
-                    ["ko"] = "뼈 비용의 카드만 제시된다.",
-                    ["zhcn"] = "只会向你提供消耗骨头的卡牌。",
-                    ["zhtw"] = "只會向你提供消耗骨頭的卡牌。",
-                },
-                [FreeOnlyTitle] = new Dictionary<string, string>
-                {
-                    ["fr"] = "Gratuites uniquement",
-                    ["it"] = "Solo gratuite",
-                    ["de"] = "Nur kostenlos",
-                    ["es"] = "Solo gratis",
-                    ["pt"] = "Só Grátis",
-                    ["tr"] = "Yalnızca Bedava",
-                    ["ru"] = "Только бесплатные",
-                    ["ja"] = "コストなしのみ",
-                    ["ko"] = "무료만",
-                    ["zhcn"] = "仅限免费",
-                    ["zhtw"] = "僅限免費",
-                },
-                [FreeOnlyDescription] = new Dictionary<string, string>
-                {
-                    ["fr"] = "On ne vous propose que des cartes gratuites.",
-                    ["it"] = "Ti vengono offerte solo carte gratuite.",
-                    ["de"] = "Dir werden nur kostenlose Karten angeboten.",
-                    ["es"] = "Solo se te ofrecen cartas gratuitas.",
-                    ["pt"] = "Só lhe oferecem cartas gratuitas.",
-                    ["tr"] = "Sana yalnızca bedava kartlar sunulur.",
-                    ["ru"] = "Вам предлагают только бесплатные карты.",
-                    ["ja"] = "提示されるのはコストのないカードだけ。",
-                    ["ko"] = "비용이 없는 카드만 제시된다.",
-                    ["zhcn"] = "只会向你提供无消耗的卡牌。",
-                    ["zhtw"] = "只會向你提供無消耗的卡牌。",
-                },
-                [OneSquirrelTitle] = new Dictionary<string, string>
-                {
-                    ["fr"] = "Un seul écureuil",
-                    ["it"] = "Un solo scoiattolo",
-                    ["de"] = "Ein Eichhörnchen",
-                    ["es"] = "Una ardilla",
-                    ["pt"] = "Um Esquilo",
-                    ["tr"] = "Tek Sincap",
-                    ["ru"] = "Одна белка",
-                    ["ja"] = "リス1匹",
-                    ["ko"] = "다람쥐 한 마리",
-                    ["zhcn"] = "一只松鼠",
-                    ["zhtw"] = "一隻松鼠",
-                },
-                [OneSquirrelDescription] = new Dictionary<string, string>
-                {
-                    ["fr"] = "Après votre main de départ, il ne reste qu'un écureuil à piocher.",
-                    ["it"] = "Dopo la mano iniziale resta un solo scoiattolo da pescare.",
-                    ["de"] = "Nach der Starthand bleibt nur ein Eichhörnchen zum Ziehen.",
-                    ["es"] = "Tras tu mano inicial, solo queda una ardilla por robar.",
-                    ["pt"] = "Depois da mão inicial, só resta um esquilo para comprar.",
-                    ["tr"] = "Başlangıç elinden sonra çekilecek tek bir sincap kalır.",
-                    ["ru"] = "После стартовой руки в колоде остаётся только одна белка.",
-                    ["ja"] = "最初の手札の後、引けるリスは1匹しか残らない。",
-                    ["ko"] = "시작 패 이후 뽑을 다람쥐가 한 마리만 남는다.",
-                    ["zhcn"] = "起手之后，只剩一只松鼠可以抽。",
-                    ["zhtw"] = "起手之後，只剩一隻松鼠可以抽。",
-                },
-                [TwoSquirrelsTitle] = new Dictionary<string, string>
-                {
-                    ["fr"] = "Deux écureuils",
-                    ["it"] = "Due scoiattoli",
-                    ["de"] = "Zwei Eichhörnchen",
-                    ["es"] = "Dos ardillas",
-                    ["pt"] = "Dois Esquilos",
-                    ["tr"] = "İki Sincap",
-                    ["ru"] = "Две белки",
-                    ["ja"] = "リス2匹",
-                    ["ko"] = "다람쥐 두 마리",
-                    ["zhcn"] = "两只松鼠",
-                    ["zhtw"] = "兩隻松鼠",
-                },
-                [TwoSquirrelsDescription] = new Dictionary<string, string>
-                {
-                    ["fr"] = "Votre main de départ contient un deuxième écureuil.",
-                    ["it"] = "La tua mano iniziale ha un secondo scoiattolo.",
-                    ["de"] = "Deine Starthand enthält ein zweites Eichhörnchen.",
-                    ["es"] = "Tu mano inicial tiene una segunda ardilla.",
-                    ["pt"] = "Sua mão inicial tem um segundo esquilo.",
-                    ["tr"] = "Başlangıç elinde ikinci bir sincap olur.",
-                    ["ru"] = "В стартовой руке есть вторая белка.",
-                    ["ja"] = "最初の手札にリスがもう1匹加わる。",
-                    ["ko"] = "시작 패에 다람쥐가 한 마리 더 있다.",
-                    ["zhcn"] = "起手多一只松鼠。",
-                    ["zhtw"] = "起手多一隻松鼠。",
-                },
-                [ForbiddenCardsTitle] = new Dictionary<string, string>
-                {
-                    ["fr"] = "Cartes interdites",
-                    ["it"] = "Carte proibite",
-                    ["de"] = "Verbotene Karten",
-                    ["es"] = "Cartas prohibidas",
-                    ["pt"] = "Cartas Proibidas",
-                    ["tr"] = "Yasak Kartlar",
-                    ["ru"] = "Запретные карты",
-                    ["ja"] = "禁じられたカード",
-                    ["ko"] = "금지된 카드",
-                    ["zhcn"] = "禁忌卡牌",
-                    ["zhtw"] = "禁忌卡牌",
-                },
-                [ForbiddenCardsDescription] = new Dictionary<string, string>
-                {
-                    ["fr"] = "Le Grand Kraken et les cartes de boss rejoignent les offres.",
-                    ["it"] = "Il Grande Kraken e le carte dei boss si uniscono alle offerte.",
-                    ["de"] = "Der Große Krake und Bosskarten kommen in die Angebote.",
-                    ["es"] = "El Gran Kraken y las cartas de jefe se unen a las ofertas.",
-                    ["pt"] = "O Grande Kraken e as cartas de chefe entram nas ofertas.",
-                    ["tr"] = "Büyük Kraken ve patron kartları tekliflere katılır.",
-                    ["ru"] = "Великий Кракен и карты боссов попадают в предложения.",
-                    ["ja"] = "グレート・クラーケンとボスのカードが提示される。",
-                    ["ko"] = "거대 크라켄과 보스 카드가 제시된다.",
-                    ["zhcn"] = "巨型海妖和首领卡牌会加入可选卡牌。",
-                    ["zhtw"] = "巨型海妖和首領卡牌會加入可選卡牌。",
-                },
                 [NoBoneAltarTitle] = new Dictionary<string, string>
                 {
                     ["fr"] = "Pas d'autel d'os",
@@ -1016,34 +637,6 @@ namespace LagartosChallenges
                     ["ko"] = "상인은 아무것도 하지 않는다.",
                     ["zhcn"] = "商人毫无作用。",
                     ["zhtw"] = "商人毫無作用。",
-                },
-                [TotemKinshipTitle] = new Dictionary<string, string>
-                {
-                    ["fr"] = "Totem de parenté",
-                    ["it"] = "Totem affine",
-                    ["de"] = "Totem-Verwandtschaft",
-                    ["es"] = "Tótem afín",
-                    ["pt"] = "Totem Afim",
-                    ["tr"] = "Totem Akrabalığı",
-                    ["ru"] = "Родство тотема",
-                    ["ja"] = "トーテムの絆",
-                    ["ko"] = "토템 친족",
-                    ["zhcn"] = "图腾亲缘",
-                    ["zhtw"] = "圖騰親緣",
-                },
-                [TotemKinshipDescription] = new Dictionary<string, string>
-                {
-                    ["fr"] = "La dernière tête de totem proposée est une tribu de votre deck.",
-                    ["it"] = "L'ultima testa di totem offerta è una tribù del tuo mazzo.",
-                    ["de"] = "Der letzte angebotene Totemkopf ist ein Stamm aus deinem Deck.",
-                    ["es"] = "La última cabeza de tótem ofrecida es una tribu de tu mazo.",
-                    ["pt"] = "A última cabeça de totem oferecida é uma tribo do seu baralho.",
-                    ["tr"] = "Sunulan son totem başı destendeki bir kabiledir.",
-                    ["ru"] = "Последняя предложенная голова тотема — племя из вашей колоды.",
-                    ["ja"] = "最後に提示されるトーテムの頭は、デッキにある種族になる。",
-                    ["ko"] = "마지막으로 제시되는 토템 머리는 덱에 있는 부족이다.",
-                    ["zhcn"] = "最后提供的图腾头会是你牌组中的族群。",
-                    ["zhtw"] = "最後提供的圖騰頭會是你牌組中的族群。",
                 },
                 // </generated-entries>
             };

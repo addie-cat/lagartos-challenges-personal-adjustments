@@ -10,11 +10,8 @@ namespace LagartosChallenges
     {
         NoFirstTurnKill, NoPhaseTurnKill,
         CanineOnly, AvianOnly, InsectOnly, ReptileOnly, HoovedOnly, NoTribeOnly,
-        Blood1Only, Blood2Only, Blood3Only, Blood4Only, BonesOnly, FreeOnly,
-        OneSquirrel, TwoSquirrels,
         NoBoneAltar, NoMysteriousStones, NoMycologists, NoDeckTrial, NoConsumables, NoCampfire, NoBuyPelts, NoTradePelts,
-        TotemKinship, ForbiddenCards,
-        UnfairHand, WorthySquirrel, AnnoyingTrades,
+        WorthySquirrel
     }
 
     /// <summary>One challenge's registration data.</summary>
@@ -32,11 +29,8 @@ namespace LagartosChallenges
         /// <summary>Points the challenge adds to the run (negative for assists).</summary>
         public int Points { get; }
 
-        /// <summary>Embedded icon file shown when the challenge is not selected.</summary>
+        /// <summary>Embedded icon file.</summary>
         public string IconFile { get; }
-
-        /// <summary>Embedded icon file shown when the challenge is selected (yellow frame).</summary>
-        public string ActiveIconFile { get; }
 
         /// <summary>
         /// Creates a definition. Icon files are named after the key in snake_case
@@ -53,7 +47,6 @@ namespace LagartosChallenges
             Description = description;
             Points = points;
             IconFile = SnakeCase(key.ToString()) + "_icon.png";
-            ActiveIconFile = SnakeCase(key.ToString()) + "_icon_activated.png";
         }
 
         /// <summary>Converts PascalCase to snake_case (digits stay attached to the word before them).</summary>
@@ -79,22 +72,19 @@ namespace LagartosChallenges
         /// <summary>All challenges, in registration order.</summary>
         public static readonly IReadOnlyList<ChallengeDef> All = new List<ChallengeDef>
         {
+            // Turn restrictions
             new ChallengeDef(ChallengeKey.NoFirstTurnKill, Translations.NoFirstTurnKillTitle, Translations.NoFirstTurnKillDescription, 5),
             new ChallengeDef(ChallengeKey.NoPhaseTurnKill, Translations.NoPhaseTurnKillTitle, Translations.NoPhaseTurnKillDescription, 5),
+        
+            // Tribe restrictions
             new ChallengeDef(ChallengeKey.CanineOnly, Translations.CanineOnlyTitle, Translations.CanineOnlyDescription, 10),
             new ChallengeDef(ChallengeKey.AvianOnly, Translations.AvianOnlyTitle, Translations.AvianOnlyDescription, 10),
             new ChallengeDef(ChallengeKey.InsectOnly, Translations.InsectOnlyTitle, Translations.InsectOnlyDescription, 10),
             new ChallengeDef(ChallengeKey.ReptileOnly, Translations.ReptileOnlyTitle, Translations.ReptileOnlyDescription, 15),
             new ChallengeDef(ChallengeKey.HoovedOnly, Translations.HoovedOnlyTitle, Translations.HoovedOnlyDescription, 15),
             new ChallengeDef(ChallengeKey.NoTribeOnly, Translations.NoTribeOnlyTitle, Translations.NoTribeOnlyDescription, 10),
-            new ChallengeDef(ChallengeKey.Blood1Only, Translations.Blood1OnlyTitle, Translations.Blood1OnlyDescription, 10),
-            new ChallengeDef(ChallengeKey.Blood2Only, Translations.Blood2OnlyTitle, Translations.Blood2OnlyDescription, 10),
-            new ChallengeDef(ChallengeKey.Blood3Only, Translations.Blood3OnlyTitle, Translations.Blood3OnlyDescription, 15),
-            new ChallengeDef(ChallengeKey.Blood4Only, Translations.Blood4OnlyTitle, Translations.Blood4OnlyDescription, 20),
-            new ChallengeDef(ChallengeKey.BonesOnly, Translations.BonesOnlyTitle, Translations.BonesOnlyDescription, 10),
-            new ChallengeDef(ChallengeKey.FreeOnly, Translations.FreeOnlyTitle, Translations.FreeOnlyDescription, 15),
-            new ChallengeDef(ChallengeKey.OneSquirrel, Translations.OneSquirrelTitle, Translations.OneSquirrelDescription, 15),
-            new ChallengeDef(ChallengeKey.TwoSquirrels, Translations.TwoSquirrelsTitle, Translations.TwoSquirrelsDescription, -5),
+        
+            // Event restrictions
             new ChallengeDef(ChallengeKey.NoBoneAltar, Translations.NoBoneAltarTitle, Translations.NoBoneAltarDescription, 5),
             new ChallengeDef(ChallengeKey.NoMysteriousStones, Translations.NoMysteriousStonesTitle, Translations.NoMysteriousStonesDescription, 5),
             new ChallengeDef(ChallengeKey.NoMycologists, Translations.NoMycologistsTitle, Translations.NoMycologistsDescription, 5),
@@ -103,11 +93,9 @@ namespace LagartosChallenges
             new ChallengeDef(ChallengeKey.NoCampfire, Translations.NoCampfireTitle, Translations.NoCampfireDescription, 5),
             new ChallengeDef(ChallengeKey.NoBuyPelts, Translations.NoBuyPeltsTitle, Translations.NoBuyPeltsDescription, 5),
             new ChallengeDef(ChallengeKey.NoTradePelts, Translations.NoTradePeltsTitle, Translations.NoTradePeltsDescription, 10),
-            new ChallengeDef(ChallengeKey.TotemKinship, Translations.TotemKinshipTitle, Translations.TotemKinshipDescription, -5),
-            new ChallengeDef(ChallengeKey.ForbiddenCards, Translations.ForbiddenCardsTitle, Translations.ForbiddenCardsDescription, -5),
-            new ChallengeDef(ChallengeKey.UnfairHand, Translations.UnfairHandTitle, Translations.UnfairHandDescription, 5),
+        
+            // Antichallenges
             new ChallengeDef(ChallengeKey.WorthySquirrel, Translations.WorthySquirrelTitle, Translations.WorthySquirrelDescription, -5),
-            new ChallengeDef(ChallengeKey.AnnoyingTrades, Translations.AnnoyingTradesTitle, Translations.AnnoyingTradesDescription, 5),
         };
 
         /// <summary>Looks a challenge up by key.</summary>

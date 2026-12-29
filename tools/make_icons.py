@@ -108,23 +108,6 @@ def challenge_icon(name, background):
     return img
 
 
-YELLOW = (240, 200, 40, 255)
-
-
-def frame_active(img):
-    """Active variant: copy of a 49x49 icon with a 4px yellow square frame on its outer edge.
-
-    The game draws the active sprite behind the base icon, so only the base's transparent 2px margin (0..1) shows
-    the frame; the inner 2px (2..3) cover the icon's edge in case it is ever drawn on top.
-    """
-    out = [list(row) for row in img]
-    for i in range(49):
-        for t in range(4):
-            out[t][i] = out[48 - t][i] = YELLOW
-            out[i][t] = out[i][48 - t] = YELLOW
-    return out
-
-
 def read_png(path):
     """Reads an 8-bit RGBA or RGB, non-interlaced PNG into rows of (r, g, b, a) tuples."""
     data = open(path, "rb").read()
@@ -154,6 +137,25 @@ def read_png(path):
         rows.append([tuple(line[x * bpp:x * bpp + bpp]) + (() if bpp == 4 else (255,)) for x in range(w)])
         prev = line
     return rows
+
+def aligned_eyeshine(eyeshine, skull):
+    """Places an eyeshine overlay on a 49x49 canvas, aligned with its skull."""
+    height, width = len(skull), len(skull[0])
+
+    if len(eyeshine) != height or any(len(row) != width for row in eyeshine):
+        raise ValueError(f"Eyeshine overlay must be {width}x{height}.")
+
+    img = canvas(49, 49, CLEAR)
+
+    x0 = (49 - width) // 2
+    y0 = (49 - height) // 2
+
+    for y, row in enumerate(eyeshine):
+        for x, pixel in enumerate(row):
+            if pixel[3] > 0:
+                img[y0 + y][x0 + x] = pixel
+
+    return img
 
 
 def store_grid(icons):
@@ -438,12 +440,27 @@ def main():
                         ("mole_seaman", mole_seaman_shape), ("skeleton_crew", skeleton_crew_shape),
                         ("zombie_parrot", zombie_parrot_shape)):
         pixel_portrait("pixel_%s.png" % name, shape())
-    annoying = challenge_icon("annoying_trades_icon.png", BG)
-    write_png(os.path.join(ASSETS, "annoying_trades_icon_activated.png"), frame_active(annoying))
-    for name in ("unfair_hand", "worthy_squirrel"):
-        base = read_png(os.path.join(ASSETS, name + "_icon.png"))
-        write_png(os.path.join(ASSETS, name + "_icon_activated.png"), frame_active(base))
-    icons = challenge_icons.make_all(write_png, ASSETS, frame_active)
+
+    tools_dir = os.path.dirname(os.path.abspath(__file__))
+
+    positive_skull = read_png(os.path.join(tools_dir, "default_challenge.png"))
+    negative_skull = read_png(os.path.join(tools_dir, "default_antichallenge.png"))
+    
+    positive_eyeshine = read_png(os.path.join(tools_dir, "default_challenge_eyeshine.png"))
+
+    negative_eyeshine = read_png(os.path.join(tools_dir, "default_antichallenge_eyeshine.png"))
+
+    write_png(os.path.join(ASSETS, "challenge_eyeshine.png"), aligned_eyeshine(positive_eyeshine, positive_skull))
+
+    write_png(os.path.join(ASSETS, "antichallenge_eyeshine.png"), aligned_eyeshine(negative_eyeshine, negative_skull))
+
+    icons = challenge_icons.make_all(
+        write_png,
+        ASSETS,
+        positive_skull,
+        negative_skull
+    )
+
     os.makedirs(THUNDERSTORE, exist_ok=True)
     store_grid([icons[k] for k in challenge_icons.STORE_ICONS])
 

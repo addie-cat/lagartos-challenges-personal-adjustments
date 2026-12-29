@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using DiskCardGame;
 using HarmonyLib;
 using UnityEngine;
@@ -58,37 +57,4 @@ namespace LagartosChallenges
         }
     }
 
-    /// <summary>
-    /// Totem Kinship: the last totem head the woodcarver offers is a tribe from the player's deck.
-    /// </summary>
-    [HarmonyPatch(typeof(BuildTotemSequencer), "GenerateTotemChoices")]
-    internal static class TotemKinshipPatch
-    {
-        /// <summary>Heads the woodcarver offers in vanilla.</summary>
-        private static readonly Tribe[] VanillaHeads = { Tribe.Bird, Tribe.Canine, Tribe.Hooved, Tribe.Insect, Tribe.Reptile };
-
-        /// <summary>
-        /// Harmony postfix: rewrites the tribe of the last head in the offer (offers without heads stay vanilla).
-        /// </summary>
-        /// <param name="randomSeed">Seed the game used.</param>
-        /// <param name="__result">The offered totem pieces.</param>
-        [HarmonyPostfix]
-        private static void Postfix(int randomSeed, List<ItemData> __result)
-        {
-            if (__result == null || !Challenges.IsActive(ChallengeKey.TotemKinship)) return;
-            List<TotemTopData> heads = __result.OfType<TotemTopData>().ToList();
-            if (heads.Count == 0) return;
-            TotemTopData last = heads[heads.Count - 1];
-
-            var eligible = VanillaHeads.ToList();
-            if (StoryEventsData.EventCompleted(StoryEvent.SquirrelHeadDiscovered)) eligible.Add(Tribe.Squirrel);
-            var shown = heads.Where(h => h != last).Select(h => h.prerequisites.tribe);
-            var deckTribes = RunState.DeckList.SelectMany(c => c.tribes);
-
-            if (!TotemRules.TryPickKinshipTribe(deckTribes, eligible, RunState.Run.totemTops, shown, randomSeed, out Tribe tribe)) return;
-            Plugin.Log.LogInfo($"Totem Kinship: last head {last.prerequisites.tribe} -> {tribe}.");
-            last.prerequisites.tribe = tribe;
-            Challenges.ShowActivation(ChallengeKey.TotemKinship);
-        }
-    }
 }

@@ -13,21 +13,6 @@ namespace LagartosChallenges
         /// <summary>Name of the Rabbit Pelt card.</summary>
         internal const string FillerCardName = "PeltHare";
 
-        /// <summary>Game tribe → filter tribe, for the five tribes a challenge can select.</summary>
-        private static readonly Dictionary<Tribe, FilterTribe> TribeMap = new Dictionary<Tribe, FilterTribe>
-        {
-            [Tribe.Canine] = FilterTribe.Canine,
-            [Tribe.Bird] = FilterTribe.Bird,
-            [Tribe.Insect] = FilterTribe.Insect,
-            [Tribe.Reptile] = FilterTribe.Reptile,
-            [Tribe.Hooved] = FilterTribe.Hooved,
-        };
-
-        /// <summary>Filter tribe → game tribe.</summary>
-        /// <param name="tribe">Filter tribe.</param>
-        /// <returns>The game's tribe.</returns>
-        internal static Tribe ToGame(FilterTribe tribe) => TribeMap.First(t => t.Value == tribe).Key;
-
         /// <summary>
         /// Reads what the filter needs from a card. Costs come from the mod-aware properties, so death cards and
         /// modded costs count as they are shown.
@@ -36,16 +21,21 @@ namespace LagartosChallenges
         /// <returns>Its traits.</returns>
         internal static CardTraits Traits(CardInfo card)
         {
-            var tribes = card.tribes.Where(TribeMap.ContainsKey).Select(t => TribeMap[t]).Distinct().ToList();
-            bool other = card.tribes.Any(t => t != Tribe.None && !TribeMap.ContainsKey(t));
-            return new CardTraits(tribes, other, card.BloodCost, card.BonesCost, card.EnergyCost, card.GemsCost?.Count ?? 0);
+            var tribes = card.tribes
+                .Where(t => t != Tribe.None)
+                .Distinct()
+                .ToList();
+
+            return new CardTraits(tribes);
         }
 
         /// <summary>The filter for the current run; inactive outside Kaycee's Mod or when no filter challenge is on.</summary>
         /// <returns>The run's filter.</returns>
         internal static CardFilter CurrentFilter() =>
-            new CardFilter(CardFilter.FilterKeys.Where(Challenges.IsActive));
-
+            new CardFilter(
+                CardFilter.FilterKeys.Where(Challenges.IsActive),
+                Challenges.ActiveCustomTribes,
+                Challenges.ActiveCustomTribeChoices);
         /// <summary>
         /// Whether a real card matches the run's filter. The filler does not count as a match, so offers replace it
         /// with a real card whenever one is available.
@@ -86,6 +76,7 @@ namespace LagartosChallenges
             {
                 Challenges.ShowActivation(key);
             }
+            Challenges.ShowCustomTribeActivations();
         }
     }
 }
