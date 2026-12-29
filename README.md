@@ -15,6 +15,7 @@ Differences from base mod:
   - Cost-Only Challenges (e.g., 1-blood only, bones only)
   - One Squirrel (similar to "Famine" in Bitty's Challenges)
   - Two Squirrels (similar to Worthy Squirrel)
+  - Annoying Trades
   - Forbidden Cards
   - Unfair Hand (Bitty's Challenges takes care of this)
   - Totem Kinship (Totem Challenges takes care of this)
