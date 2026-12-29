@@ -18,3 +18,5 @@ Differences from base mod:
   - Forbidden Cards
   - Unfair Hand (Bitty's Challenges takes care of this)
   - Totem Kinship (Totem Challenges takes care of this)
+
+On the off chance the author of the original project happens to give this a look: Please feel free to use any of my work here.  I didn't submit a PR because I tore out a bunch of stuff you probably want to keep, but if you want to incorporate anything into the main mod, be my guest.
