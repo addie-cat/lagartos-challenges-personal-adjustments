@@ -1,7 +1,7 @@
 This is a fork of Lagarto's Challenges I'm using for my personal modlist.  Not intended for public consumption, but feel free if you like.  Not planning to publish on thunderstore or nexus. 
 
 Differences from base mod:
-- All challenges have new custom ,icons that better fit the aesthetic set by the vanilla challenges
+- All challenges have new custom icons that better fit the aesthetic set by the vanilla challenges
 - New custom tribe cross-mod compat challenges have been added for Nevernamed's and Bundle of Totems
   - Feline Only
   - Aquatic Only
